@@ -1,0 +1,63 @@
+# GrassField level file
+# One command per line; '#' starts a comment. Positions are world x z in metres, angles in degrees.
+# Text after '|' is shown to the player.
+
+# Ground: dirt albedo and its normal map (must load back to back: the shader reads them as t0/t1)
+terrain Models/Textures/dirt_alb.jpg Models/Textures/dirt_nh.png
+
+# Background sound: a WAV that loops seamlessly (made from the MP3 by Tools/make_ambience.py)
+ambience Sounds/ambience.wav
+
+# Acacias, all drawn with one instanced draw call.
+# tree x z scale yaw  (the first is the big tree at the spawn point; the rest stand on the horizon)
+treemodel Models/acacia_003.gem
+tree 0 0 0.01 0
+tree 28 90 0.016 40
+tree -35 80 0.014 200
+tree 55 70 0.013 120
+tree -62 48 0.017 300
+tree 80 35 0.012 75
+tree -85 -20 0.015 160
+tree 70 -55 0.014 250
+tree -50 -75 0.016 20
+tree 15 -88 0.013 310
+
+# Flowering shrubs: model, how many, random seed (scattered, kept clear of trees, spawn and patrol)
+shrubs Models/leipoldtia.gem 70 12345
+
+# The soldier: model, patrol route, and which animation each state plays
+npc Models/Soldier1.gem
+patrol 7 4
+patrol 11 -1
+patrol 6 -3
+npcanimation Patrol walk forward
+npcanimation Wait idle
+npcanimation Notice idle
+npcanimation Talk idle
+npcanimation Bumped hit reaction
+
+# His rifle (he only ever holds it): model, scale (rifle units -> soldier units), then the points where
+# a right hand and a left hand hold it, in the rifle's own coordinates. Made by Tools/bake_weapon.py,
+# which measures them from the carbine rig's own arms. 1.872 = the soldier's hand spacing / the rig's.
+weapon Models/Carbine_prop.gem 1.872
+weapongrips -2.79 -0.08 16.08  2.11 0.92 31.32
+
+# Where the player starts: x z yaw
+spawn 0 -8 0
+
+# Tasks, in the order they're listed. Types: talk, visit (x z radius), flowers (count), sunset (seconds), report
+task talk | Talk to the soldier
+task visit 0 0 3 | Stand under the big acacia
+task flowers 3 | Pick flowers from the pink shrubs
+task sunset 3 | Watch the sunset
+task report | Report back to the soldier
+
+# What the soldier says. Topics: intro (first talk), busy (tasks not done), report (all done), done (afterwards)
+say intro | Evening, traveller. Beautiful sunset, isn't it?
+say intro | I've been on watch all day. Could you help me with a few things?
+say intro | Stand under the big acacia, pick three of those pink flowers, and take a moment to watch the sun go down.
+say intro | Then come back and tell me about it.
+say busy | Still a few things on your list. Come back when you're done.
+say report | You did all of that? Thank you, friend.
+say report | That's my watch over. Enjoy the rest of the evening.
+say done | Thanks again. The sunset's even better from up on the hills.

@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="GrassField/GrassField.vcxproj" Id="bd7eebd0-175f-466b-a9e7-bca7949b664b" />
+</Solution>

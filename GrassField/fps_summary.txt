@@ -1,0 +1,9 @@
+Grass Field performance summary
+Session length:          149.077 s, 52915 frames
+Average FPS:             354.951
+Average frame time:      2.81729 ms
+Frame time std. dev.:    1.35314 ms (lower = steadier)
+Worst single frame:      232.207 ms
+Lowest / highest second: 278.271 / 360.381 FPS
+Frames over 33.3 ms:     18 (0.0340168%)
+(Each second's numbers are in fps_log.csv)
