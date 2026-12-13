@@ -10,11 +10,6 @@
 #include <cmath>
 
 // A soldier who patrols near the tree and reacts to the player, driven by a state machine
-// (the Animation workbook's "state machine controller"). Each state picks an animation; the
-// AnimationController blends between them. Transitions use each kind of condition from the slides:
-//   distance to the player (game event), the E key via the game (input), a timer (time),
-//   and a one-shot animation ending (sequence finished).
-//
 //   Patrol --reached waypoint--> Wait --timer--> Patrol
 //   Patrol/Wait --player within noticeRadius--> Notice --player beyond leaveRadius--> Wait
 //   Notice --startTalking() (E pressed)--> Talk --stopTalking(), or player walks off--> Notice
@@ -46,13 +41,13 @@ public:
 
 	// Tuning
 	float walkSpeed = 1.32f;     // m/s: measured from the planted foot in "walk forward", so the feet don't slide
-	float turnSpeed = 2.0f;      // rad/s
-	float waitTime = 3.0f;       // seconds at each waypoint
+	float turnSpeed = 2.0f;      
+	float waitTime = 3.0f;      
 	float noticeRadius = 6.0f;
 	float leaveRadius = 8.0f;    // larger than noticeRadius, so standing at the edge doesn't flicker between states
 	float talkRadius = 3.0f;
 	float bumpRadius = 0.8f;     // a little over the two collision boxes touching (0.6 m apart)
-	Vec3 halfSize = Vec3(0.3f, 0.9f, 0.3f); // collision box half-extents (metres)
+	Vec3 halfSize = Vec3(0.3f, 0.9f, 0.3f); 
 
 	int feet[4] = { -1, -1, -1, -1 };
 	int rightHand = -1, leftHand = -1; // for attaching the rifle
